@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هم‌درس | سامانه آموزشی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma;background:#f3f6fc;color:#192b50}
+header{background:linear-gradient(120deg,#0755c9,#5140c8);color:white;padding:28px 18px;border-radius:0 0 25px 25px}
+header h1{font-size:30px;margin:0 0 10px}
+nav{display:flex;gap:8px;overflow-x:auto;background:white;padding:12px;position:sticky;top:0;z-index:5}
+button{font-family:inherit;cursor:pointer}
+nav button{border:0;background:#e8efff;color:#1645a1;padding:12px;border-radius:10px;white-space:nowrap}
+.container{max-width:950px;margin:auto;padding:17px}
+section{display:none}
+section.active{display:block}
+.hero{background:linear-gradient(120deg,#2366d7,#7855d9);color:white;padding:28px;border-radius:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.card{background:white;padding:18px;border-radius:17px;margin-bottom:13px;box-shadow:0 4px 15px #0000000c}
+.icon{font-size:30px}
+.action{background:#245bd2;color:white;border:0;border-radius:10px;padding:12px;margin:5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd7e8;border-radius:10px;margin:7px 0;font-family:inherit}
+footer{text-align:center;padding:25px;color:#718096}
+.dark{background:#101827;color:white}
+.dark nav,.dark .card{background:#202d42;color:white}
+.dark nav button{background:#334766;color:white}
+.dark input,.dark textarea,.dark select{background:#202d42;color:white}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border:1px solid #ccd7e8;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 هم‌درس</h1>
+<p>سامانه هوشمند آموزش و یادگیری</p>
+<p id="clock"></p>
+</header>
+<nav>
+<button onclick="show('home')">خانه</button>
+<button onclick="show('grades')">پایه‌ها</button>
+<button onclick="show('books')">کتابخانه</button>
+<button onclick="show('planner')">برنامه‌ریزی</button>
+<button onclick="show('notes')">یادداشت</button>
+<button onclick="show('quiz')">آزمون</button>
+<button onclick="show('calculator')">ماشین‌حساب</button>
+<button onclick="show('schedule')">برنامه هفتگی</button>
+<button onclick="show('settings')">تنظیمات</button>
+</nav>
+<main class="container">
+
+<section id="home" class="active">
+<div class="hero">
+<h2>به هم‌درس خوش آمدید! 👋</h2>
+<p>یادگیری آسان‌تر، پیشرفت سریع‌تر</p>
+<button class="action" onclick="show('grades')">شروع یادگیری</button>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">🎓</div><h3>۹ پایه تحصیلی</h3><p>از اول تا نهم</p></div>
+<div class="card"><div class="icon">📝</div><h3>آزمون آنلاین</h3><p>سنجش اطلاعات</p></div>
+<div class="card"><div class="icon">📅</div><h3>برنامه‌ریزی</h3><p>مدیریت مطالعه</p></div>
+<div class="card"><div class="icon">📖</div><h3>کتابخانه</h3><p>کتاب‌های درسی</p></div>
+</div>
+<div class="card"><h3>✨ پیام امروز</h3><p>هر روز یک قدم کوچک، تو را به موفقیت نزدیک‌تر می‌کند.</p></div>
+</section>
+
+<section id="grades">
+<h2>🎓 پایه‌های تحصیلی</h2>
+<div class="grid" id="gradeList"></div>
+</section>
+
+<section id="books">
+<h2>📚 کتابخانه آموزشی</h2>
+<div class="card">
+<select id="bookGrade">
+<option>هفتم</option><option>هشتم</option><option>نهم</option>
+</select>
+<div id="bookList"></div>
+</div>
+</section>
+
+<section id="planner">
+<h2>📅 برنامه‌ریزی مطالعه</h2>
+<div class="card">
+<input id="task" placeholder="نام درس یا فعالیت">
+<input id="taskDate" type="date">
+<button class="action" onclick="addTask()">افزودن برنامه</button>
+<div id="tasks"></div>
+</div>
+</section>
+
+<section id="notes">
+<h2>📝 دفترچه یادداشت</h2>
+<div class="card">
+<textarea id="note" rows="6" placeholder="یادداشت خود را بنویسید"></textarea>
+<button class="action" onclick="saveNote()">ذخیره یادداشت</button>
+<div id="savedNotes"></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>🧠 آزمون اطلاعات عمومی</h2>
+<div class="card">
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="quizResult"></p>
+<button class="action" onclick="nextQuestion()">سؤال بعدی</button>
+</div>
+</section>
+
+<section id="calculator">
+<h2>🧮 ماشین‌حساب</h2>
+<div class="card">
+<input id="num1" type="number" placeholder="عدد اول">
+<select id="operator">
+<option value="+">جمع +</option>
+<option value="-">تفریق −</option>
+<option value="*">ضرب ×</option>
+<option value="/">تقسیم ÷</option>
+</select>
+<input id="num2" type="number" placeholder="عدد دوم">
+<button class="action" onclick="calculate()">محاسبه</button>
+<h3 id="calcResult">نتیجه: ـــ</h3>
+</div>
+</section>
+
+<section id="schedule">
+<h2>📆 برنامه هفتگی</h2>
+<div class="card">
+<table>
+<tr><th>روز</th><th>درس اول</th><th>درس دوم</th></tr>
+<tr><td>شنبه</td><td>ریاضی</td><td>علوم</td></tr>
+<tr><td>یکشنبه</td><td>فارسی</td><td>مطالعات</td></tr>
+<tr><td>دوشنبه</td><td>زبان</td><td>ریاضی</td></tr>
+<tr><td>سه‌شنبه</td><td>علوم</td><td>نگارش</td></tr>
+<tr><td>چهارشنبه</td><td>عربی</td><td>قرآن</td></tr>
+</table>
+</div>
+</section>
+
+<section id="settings">
+<h2>⚙️ تنظیمات</h2>
+<div class="card">
+<button class="action" onclick="document.body.classList.toggle('dark')">تغییر حالت تاریک و روشن</button>
+<h3>درباره ما</h3>
+<p>هم‌درس نسخه ۱.۰</p>
+<p>طراحی شده با HTML، CSS و JavaScript</p>
+</div>
+</section>
+</main>
+<footer>هم‌درس | یادگیری برای آینده 🌱</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function clock(){
+document.getElementById('clock').innerText=new Date().toLocaleString('fa-IR');
+}
+setInterval(clock,1000);clock();
+
+for(let i=1;i<=9;i++){
+let d=document.createElement('div');
+d.className='card';
+d.innerHTML='<div class="icon">🎓</div><h3>پایه '+i+'</h3><button class="action" onclick="selectGrade('+i+')">انتخاب پایه</button>';
+document.getElementById('gradeList').appendChild(d);
+}
+function selectGrade(n){
+document.getElementById('bookGrade').value=n>=7&&n<=9?['هفتم','هشتم','نهم'][n-7]:'هشتم';
+renderBooks();show('books');
+}
+let subjects=['ریاضی','علوم','فارسی','مطالعات اجتماعی','زبان انگلیسی','عربی','قرآن','نگارش','کار و فناوری','تفکر و سبک زندگی'];
+function renderBooks(){
+let g=document.getElementById('bookGrade').value;
+document.getElementById('bookList').innerHTML=subjects.map(s=>'<div class="card">📘 '+s+' پایه '+g+'</div>').join('');
+}
+document.getElementById('bookGrade').onchange=renderBooks;renderBooks();
+
+function addTask(){
+let t=document.getElementById('task').value;
+let date=document.getElementById('taskDate').value;
+if(!t)return alert('نام برنامه را وارد کنید');
+let d=document.createElement('div');d.className='card';d.textContent=t+' | '+date;
+document.getElementById('tasks').appendChild(d);
+document.getElementById('task').value='';
+}
+function saveNote(){
+let n=document.getElementById('note').value;
+if(!n)return;
+let d=document.createElement('div');d.className='card';d.textContent=n;
+document.getElementById('savedNotes').appendChild(d);
+document.getElementById('note').value='';
+}
+let questions=[
+{q:'پایتخت ایران کدام شهر است؟',a:['تهران','شیراز','اصفهان'],c:0},
+{q:'حاصل ۸ × ۷ چند است؟',a:['۵۴','۵۶','۶۴'],c:1},
+{q:'سیاره سرخ کدام است؟',a:['زمین','مریخ','زهره'],c:1},
+{q:'بزرگ‌ترین اقیانوس جهان کدام است؟',a:['آرام','هند','اطلس'],c:0},
+{q:'آب از چند عنصر تشکیل شده است؟',a:['یک','دو','سه'],c:1}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+let q=questions[qi];document.getElementById('question').innerText=q.q;
+document.getElementById('quizResult').innerText='';
+document.getElementById('answers').innerHTML='';answered=false;
+q.a.forEach((a,i)=>{
+let b=document.createElement('button');b.className='action';b.innerText=a;
+b.onclick=()=>{
+if(answered)return;answered=true;
+if(i===q.c){score++;document.getElementById('quizResult').innerText='آفرین! پاسخ درست است ✅';}
+else document.getElementById('quizResult').innerText='پاسخ درست: '+q.a[q.c];
+};
+document.getElementById('answers').appendChild(b);
+});
+}
+function nextQuestion(){
+qi++;
+if(qi>=questions.length){alert('امتیاز شما: '+score+' از '+questions.length);qi=0;score=0;}
+renderQuiz();
+}
+renderQuiz();
+function calculate(){
+let a=document.getElementById('num1').value;
+let b=document.getElementById('num2').value;
+let op=document.getElementById('operator').value;
+if(a===''||b==='')return alert('هر دو عدد را وارد کنید');
+a=Number(a);b=Number(b);
+if(op==='/'&&b===0)return alert('تقسیم بر صفر امکان‌پذیر نیست');
+let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+document.getElementById('calcResult').innerText='نتیجه: '+r;
+}
+</script>
+</body>
+</html>
